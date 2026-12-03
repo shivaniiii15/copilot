@@ -26,7 +26,7 @@ segment_id
 
 Premium: protect service quality; At-Risk: proactive onboarding and support; Budget: affordable plans; Established: maintain engagement. Cluster IDs are arbitrary, not ranks.
 
-New subscriber scaled coordinates [-1.2062717123344837, -0.3225807268903117, -0.1428915153519913]; Euclidean distances [1.7082664758029578, 2.0936650109779604, 3.1170353547743073, 0.1529471858536735]; nearest 3, At-Risk, confirmed by predict.
+New subscriber scaled coordinates [-1.2062717123344837, -0.3225807268903117, -0.1428915153519913]; Euclidean distances [1.7082664758029578, 2.0936650109779604, 3.1170353547743073, 0.15294718585367348]; nearest 3, At-Risk, confirmed by predict.
 
 ## Spend modelling
 

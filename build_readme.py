@@ -21,7 +21,6 @@ ARCHITECTURE = """## Project Architecture & File Map
 | `part_d_tickets.py` | API error/memory demos, LangChain classification prompts, Pydantic extraction with validation retry | `outputs/ticket_classification.csv`, `outputs/ticket_extractions.jsonl`, `outputs/part_d_client.md`, `outputs/part_d_tickets.md` |
 | `policy_rag.py` | Chunking (`400/60` vs `200/30`), Chroma cosine index (`all-MiniLM-L6-v2` / ONNX), threshold calibration, grounded RAG | `outputs/rag_eval.csv`, `outputs/rag_threshold.txt`, `outputs/part_d_rag.md` |
 | `copilot.py` | Re-scores top-15 at-risk subscribers from SQLite, retrieves policy chunks, validates JSON `RetentionBrief` | `outputs/retention_briefs.jsonl`, `outputs/part_d_briefs.md` |
-| `verify_mock.py` | Lightweight mock & Pydantic verification runner when LangChain/Chroma are not installed | Partial `outputs/part_d_*.md` |
 | `build_readme.py` | Builds this `README.md` from all measured run reports in `outputs/` | `README.md` |"""
 
 REQUIREMENTS_SCORECARD = """## Problem Requirements & Accuracy Scorecard
@@ -42,7 +41,7 @@ UPDATES = """## Recent Updates
 
 - **Pandas 3.1.1 compatibility fix (`features.py`)**: Guarded empty `good` and `bad` recharge subsets in `build_features()` before mapping `groupby().recharge_date.max()`. Previously, scoring individual subscribers with zero successful recharges in the 6-month window (such as `TP00986` and `TP00061` during `copilot.py` execution) raised `TypeError: Cannot cast DatetimeArray to dtype float64` under `pandas 3.1.1`.
 - **Full end-to-end execution completed**: Upgraded from the initial partial/mock-only run (`langchain-core`, `chromadb`, and `sentence-transformers` previously missing) to a complete Python `3.12.16` environment where `part_d_tickets.py`, `policy_rag.py`, and `copilot.py` all executed and passed.
-- **Repository hygiene**: Updated `.gitignore` to ignore `.DS_Store` alongside `.env`, `.venv/`, `venv/`, `__pycache__/`, and `*.pyc`."""
+- **Dead code & repository cleanup**: Removed the obsolete fallback script `verify_mock.py` (previously used only before LangChain/Chroma were installed, and which overwrote real Part D outputs with partial mock placeholders), cleaned an unused variable initialization in `part_d_tickets.py`, and updated `.gitignore` to ignore `.DS_Store` alongside `.env`, `.venv/`, `venv/`, `__pycache__/`, and `*.pyc`."""
 
 LOCAL_TESTING = """## Local Setup & Testing Guide
 

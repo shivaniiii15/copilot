@@ -75,7 +75,7 @@ def run_extraction(tickets):
         except ValidationError as e: lines.append(str([(x['loc'],x['type']) for x in e.errors()]))
     reset_stats(); records=[]; failures=[]; roles={'system':'system','human':'user','ai':'assistant'}
     for row in tickets.itertuples():
-        value=prompt.invoke({'ticket':row.text}); messages=[{'role':roles[m.type],'content':m.content} for m in value.to_messages()]; attempt=1; failure=None; record=None
+        value=prompt.invoke({'ticket':row.text}); messages=[{'role':roles[m.type],'content':m.content} for m in value.to_messages()]; attempt=1; record=None
         try: record=chain.invoke({'ticket':row.text})
         except OutputParserException as e:
             raw=captured["raw"]
